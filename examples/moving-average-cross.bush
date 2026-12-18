@@ -1,0 +1,17 @@
+//@version=6
+indicator("Moving average cross", overlay = true)
+
+fastLength = input.int(9, "Fast length", minval = 1)
+slowLength = input.int(21, "Slow length", minval = 1)
+
+fast = ta.ema(close, fastLength)
+slow = ta.ema(close, slowLength)
+crossUp = ta.crossover(fast, slow)
+crossDown = ta.crossunder(fast, slow)
+
+plot(fast, "Fast", color = theme.indicator_1)
+plot(slow, "Slow", color = theme.indicator_2)
+plotshape(crossUp, "Cross up", style = shape.triangleup, location = location.belowbar, color = theme.up)
+plotshape(crossDown, "Cross down", style = shape.triangledown, location = location.abovebar, color = theme.down)
+alertcondition(crossUp, "Cross up", "The fast average crossed above the slow average.")
+alertcondition(crossDown, "Cross down", "The fast average crossed below the slow average.")

@@ -1,0 +1,11 @@
+//@version=6
+indicator("RSI bands")
+
+length = input.int(14, "Length", minval = 1)
+value = ta.rsi(close, length)
+
+plot(value, "RSI", color = theme.accent)
+upper = hline(70, "Upper", color = color.gray)
+lower = hline(30, "Lower", color = color.gray)
+fill(upper, lower, color = color.new(color.gray, 90))
+bgcolor(value > 70 ? color.new(color.red, 85) : value < 30 ? color.new(color.green, 85) : na)

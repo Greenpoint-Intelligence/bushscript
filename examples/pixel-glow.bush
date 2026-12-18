@@ -1,0 +1,9 @@
+//@version=6
+indicator("Glow")
+
+pixel glow(p, color inner, color outer) =>
+    d = math.sqrt((p.u - 0.5) * (p.u - 0.5) + (p.v - 0.5) * (p.v - 0.5))
+    px.mix(inner, outer, px.smoothstep(0.0, 0.5, d))
+
+view draw() =>
+    canvas.pixels(0, 0, view.width, view.height, glow, theme.accent, theme.ground)

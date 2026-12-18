@@ -1,0 +1,20 @@
+//@version=6
+indicator("Close path", overlay = true)
+
+var array<float> closes = array.new<float>()
+array.push(closes, close)
+if array.size(closes) > 100
+    array.shift(closes)
+
+view draw() =>
+    count = array.size(closes)
+    if count > 1
+        trail = path.new()
+        for i = 0 to count - 1
+            x = view.x(bar_index - (count - 1 - i))
+            y = view.y(array.get(closes, i))
+            if i == 0
+                path.move_to(trail, x, y)
+            else
+                path.line_to(trail, x, y)
+        canvas.stroke_path(trail, theme.accent, 2)

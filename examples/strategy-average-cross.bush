@@ -1,0 +1,15 @@
+//@version=6
+strategy("Average cross strategy", overlay = true)
+
+fast = ta.sma(close, 10)
+slow = ta.sma(close, 30)
+crossUp = ta.crossover(fast, slow)
+crossDown = ta.crossunder(fast, slow)
+
+if crossUp
+    strategy.entry("Long", strategy.long)
+if crossDown
+    strategy.close("Long")
+
+plot(fast, "Fast", color = theme.indicator_1)
+plot(slow, "Slow", color = theme.indicator_2)

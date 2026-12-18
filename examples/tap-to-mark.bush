@@ -1,0 +1,14 @@
+//@version=6
+indicator("Tap to mark a bar")
+
+plot(close, "Close", color = theme.muted)
+
+pointer touch(e) =>
+    if e.kind == pointer.tap
+        state.set("bar", e.bar)
+
+view draw() =>
+    picked = state.get_float("bar", -1)
+    if picked >= 0
+        x = view.x(picked)
+        canvas.line(x, 0, x, view.height, theme.accent, 1)

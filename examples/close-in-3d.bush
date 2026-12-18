@@ -1,0 +1,25 @@
+//@version=6
+indicator("Close in 3D")
+
+var array<float> closes = array.new<float>()
+array.push(closes, close)
+if array.size(closes) > 50
+    array.shift(closes)
+
+view draw() =>
+    count = array.size(closes)
+    if count > 1
+        bottomPrice = array.min(closes)
+        topPrice = array.max(closes)
+        priceRange = math.max(topPrice - bottomPrice, syminfo.mintick)
+        scene3d.begin(0, 0, view.width, view.height)
+        scene3d.camera(yaw = 35, pitch = 25, distance = 4)
+        scene3d.orbit(true)
+        scene3d.axes("Bar", "Price", "Depth")
+        for i = 1 to count - 1
+            x1 = (i - 1) * 2.0 / (count - 1) - 1
+            x2 = i * 2.0 / (count - 1) - 1
+            y1 = (array.get(closes, i - 1) - bottomPrice) * 2 / priceRange - 1
+            y2 = (array.get(closes, i) - bottomPrice) * 2 / priceRange - 1
+            scene3d.line(x1, y1, 0, x2, y2, 0, theme.accent, 2)
+        scene3d.end()

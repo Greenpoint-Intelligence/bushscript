@@ -1,0 +1,16 @@
+//@version=6
+indicator("Range table", overlay = true)
+
+length = input.int(20, "Bars", minval = 1)
+rangeHigh = ta.highest(high, length)
+rangeLow = ta.lowest(low, length)
+
+var table info = table.new(position.top_right, 2, 2, bgcolor = color.new(color.gray, 85))
+var label top = label.new(bar_index, high, "High", style = label.style_label_down, color = color.green, textcolor = color.white)
+
+if barstate.islast
+    table.cell(info, 0, 0, "High", text_color = chart.fg_color)
+    table.cell(info, 1, 0, str.tostring(rangeHigh, format.mintick), text_color = chart.fg_color)
+    table.cell(info, 0, 1, "Low", text_color = chart.fg_color)
+    table.cell(info, 1, 1, str.tostring(rangeLow, format.mintick), text_color = chart.fg_color)
+    label.set_xy(top, bar_index, rangeHigh)

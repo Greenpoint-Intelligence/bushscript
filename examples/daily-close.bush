@@ -1,0 +1,6 @@
+//@version=6
+indicator("Daily close", overlay = true)
+
+pair = input.symbol("BTC", "Market")
+dailyClose = request.security(pair, "D", close)
+plot(dailyClose, "Daily close", color = theme.accent, linewidth = 2)
